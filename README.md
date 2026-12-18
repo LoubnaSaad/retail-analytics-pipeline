@@ -1,8 +1,8 @@
-![Retail Analytics Pipeline banner with key figures](assets/banner.png)
+![Retail Analytics Pipeline banner with key figures](assets/banner.svg)
+
+[![Dashboard](assets/btn-dashboard.svg)](#dashboard) [![Architecture](assets/btn-architecture.svg)](#architecture) [![Key findings](assets/btn-findings.svg)](#key-findings) [![Run it](assets/btn-run.svg)](#reproducibility)
 
 An end-to-end analytics solution for retail sales data. Raw transactions are cleaned and loaded into a PostgreSQL data warehouse, modelled as a star schema, aggregated into a KPI mart, enriched with machine-learning scores, and presented in an interactive Power BI report.
-
-[Overview](#overview) · [Architecture](#architecture) · [Data model](#data-model) · [Dashboard](#dashboard) · [Key findings](#key-findings) · [Machine learning](#machine-learning) · [Reproducibility](#reproducibility)
 
 ---
 
@@ -29,7 +29,7 @@ An end-to-end analytics solution for retail sales data. Raw transactions are cle
 
 ## Architecture
 
-![Pipeline from CSV through staging, warehouse and mart to Power BI](assets/architecture.png)
+![Pipeline from CSV through staging, warehouse and mart to Power BI](assets/architecture.svg)
 
 The pipeline has three database layers. **Staging** holds the cleaned file as loaded. **Warehouse** (`dwh`) holds the star schema. **Mart** holds pre-aggregated KPI tables and the ML results that Power BI reads.
 
@@ -37,7 +37,8 @@ The pipeline has three database layers. **Staging** holds the cleaned file as lo
 
 ![Star schema with one fact table and four dimension tables](assets/star_schema.png)
 
-The `mart` schema contains seven tables built on top of the warehouse:
+<details>
+<summary><b>The seven mart tables</b> (click to expand)</summary>
 
 | Table | Purpose |
 |---|---|
@@ -48,15 +49,24 @@ The `mart` schema contains seven tables built on top of the warehouse:
 | `executive_summary` | One-row overview of the business |
 | `customers_ML_results` | Customer segment and churn probability from the ML notebook |
 
+</details>
+
 ## Dashboard
 
 The Power BI report has three pages (Sales, Customers, Products) with shared navigation.
+
+![Animated tour of the Sales and Products pages of the Power BI report](assets/dashboard_tour.gif)
+
+**Headline KPIs:** revenue 2.39M, profit margin 12.51%, average order value 478.02, across 17 sub-categories and 1,862 products.
+
+<details>
+<summary><b>Full-size screenshots</b> (click to expand)</summary>
 
 ![Power BI sales page with revenue, growth, margin, segment map and discount impact](assets/dashboard_sales.png)
 
 ![Power BI products page with categories, top products and profit by category](assets/dashboard_products.png)
 
-**Headline KPIs:** revenue 2.39M, profit margin 12.51%, average order value 478.02, across 17 sub-categories and 1,862 products.
+</details>
 
 ## Key findings
 
@@ -93,7 +103,8 @@ cp .env.example .env        # set DATABASE_URL, then export it in your shell
 4. Run `notebooks/5_ml_analysis.ipynb` to write the segmentation and churn results to the mart.
 5. Open `dashboard/retailDashboard.pbix` in Power BI Desktop and refresh the data.
 
-## Repository structure
+<details>
+<summary><b>Repository structure</b> (click to expand)</summary>
 
 ```
 retail-analytics-pipeline/
@@ -105,6 +116,8 @@ retail-analytics-pipeline/
 ├── requirements.txt
 └── .env.example      database connection template
 ```
+
+</details>
 
 ## Author
 
